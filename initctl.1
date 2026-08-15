@@ -1,0 +1,143 @@
+.Dd January 23, 2026
+.Dt INITCTL 1
+.Os
+.Sh NAME
+.Nm initctl
+.Nd control and manage services monitored by initialization
+.Sh SYNOPSIS
+.Nm
+.Op Fl t Ar timeout
+.Op Fl v
+.Ar command
+.Ar services\ ...
+.Sh DESCRIPTION
+.Nm
+supports the following commands:
+.Pp
+.Bl -tag -width 15n -compact
+.It Cm list
+List all services and information about them (default).
+.It Cm scan , Cm rescan
+Rescan the service list from the file system.
+.It Cm up , Cm u
+Request
+.Ar services
+to be up.
+.It Cm down , Cm d
+Request
+.Ar services
+to be down.
+.It Cm start
+Request
+.Ar services
+to be up and wait for it to enter
+.Dv UP .
+.It Cm stop
+Request
+.Ar services
+to be down and wait for it to enter
+.Dv DOWN .
+.It Cm restart
+Request
+.Ar services
+to be restarted and wait for it to be
+.Dv UP
+again.
+.It Cm fast-start
+Request
+.Ar services
+to be started and wait for it to be in state
+.Dv STARTING .
+.It Cm fast-stop
+Request
+.Ar services
+to be down and wait for it to be in state
+.Dv SHUTDOWN .
+.It Cm fast-restart , Cm r
+Request
+.Ar services
+to be restarted and wait for it to be in state
+.Dv RESTART .
+.It Cm ready
+If
+.Ar services
+are in state
+.Dv STARTING ,
+put them into state
+.Dv UP .
+.It Cm wait-up
+Wait for
+.Ar services
+to be in state
+.Dv UP .
+.It Cm wait-down
+Wait for
+.Ar services
+to be in state
+.Dv DOWN
+or
+.Dv FATAL .
+.It Cm wait-starting
+Wait for
+.Ar services
+to be in state
+.Dv STARTING
+or
+.Dv UP
+or
+.Dv ONESHOT .
+.It Cm pause , Cm cont , Cm hup , Cm alarm , Cm interrupt , Cm quit , Cm term , Cm kill , Cm 1 , Cm 2
+Send the signal to
+.Ar services .
+The first character can be used as a shortcut.
+.It Cm pidof
+Print PIDs of the
+.Ar services .
+.It Cm check
+Exit with status 0 if the
+.Ar services
+are running
+.Pq known PID
+.It Cm Reboot
+Request system reboot.
+.It Cm Shutdown
+Request system shutdown.
+.El
+.Pp
+Note that requesting multiple transitions in a single invocation
+only guarantees each service has reached the target state at some point,
+not that all services
+.Em are
+in the target state at the same time when
+.Nm
+exits.
+Requested service state transitions happen concurrently.
+.Pp
+The options are as follows:
+.Bl -tag -width 15n
+.It Fl t Ar timeout
+Exit after
+.Ar timeout
+seconds (as a decimal number)
+if the target state has not been reached.
+By default, the
+.Ar timeout
+is infinite.
+.It Fl v
+Verbose mode, print each state transition as it happens.
+.El
+.Sh ENVIRONMENT
+.Bl -tag -width Ds
+.It Ev INIT_SOCK
+The control socket
+.Pq by default: Pa /var/run/initialization/init.sock
+where
+.Xr initialization 8
+listens for commands.
+.El
+.Sh EXIT STATUS
+.Ex -std
+.Sh SEE ALSO
+.Xr initialization 8
+.Sh AUTHORS
+.An Leah Neukirchen Aq Mt leah@vuxu.org
