@@ -21,7 +21,6 @@ static:
 install: all
 	install -Dm755 initialization $(DESTDIR)$(PREFIX)/bin/initialization
 	install -Dm755 initctl        $(DESTDIR)$(PREFIX)/bin/initctl
-	install -Dm755 service        $(DESTDIR)$(PREFIX)/bin/service
 	install -Dm644 initialization.8 $(DESTDIR)$(PREFIX)/share/man/man8/initialization.8
 	install -Dm644 initctl.1        $(DESTDIR)$(PREFIX)/share/man/man1/initctl.1
 	install -dm755 $(DESTDIR)/etc/initialization
